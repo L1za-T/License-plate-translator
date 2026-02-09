@@ -6,13 +6,7 @@ public class Main {
     public static void main(String[] args) throws IOException {
         boolean exit = false;
         Scanner usinput = new Scanner(System.in);
-//        FileSearch cntSearch = new FileSearch();
-
-//        String testCase = "131-W-12345";
-//        splitter(testCase);
-//        System.out.println(year(testCase));
         menu(exit, usinput);
-//        System.out.println(cntSearch.parseFile("src/counties.csv", "WX"));
     }
 
     public static void menu(boolean exit, Scanner usinput) throws FileNotFoundException {
@@ -53,17 +47,14 @@ public class Main {
     public static void body(String input) throws FileNotFoundException {
         String[] subs = input.split("-");
         FileSearch cntSearch = new FileSearch();
-        System.out.println(subs[0]);
-        System.out.println(subs[1]);
-        System.out.println(subs[2]);
-        System.out.println(finalString(year(subs[0]),(cntSearch.parseFile("./src/counties.csv", subs[2])),subs[3]));
+        System.out.println(finalString(year(subs[0]),cntSearch.parseFile("./src/counties.csv", subs[1]),subs[2]));
     }
 
     public static String year(String input){
-        String result = "This vehicle was purchased in ";
-        String year = input.substring(0,1);
+        String result = "This vehicle was registered in ";
+        String year = input.substring(0,2);
 
-        if(input.length() == 2||Integer.parseInt(input) > 26){
+        if(input.length() == 2||Integer.parseInt(year) > 26){
             result = result + "19" + year;
         }
         else{
@@ -83,7 +74,21 @@ public class Main {
     }
 
     public static String finalString(String year, String county, String serial){
-//        return year + "in county " + county + serial;
-        return year;
+        String lastNum = serial.substring(4,5);
+        switch (lastNum){
+            case "1":
+                lastNum = "st";
+                break;
+            case "2":
+                lastNum = "nd";
+                break;
+            case "3":
+                lastNum = "rd";
+                break;
+            default:
+                lastNum = "th";
+                break;
+        }
+        return year + " in county " + county + " " + serial + lastNum;
     }
 }
