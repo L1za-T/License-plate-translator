@@ -19,8 +19,7 @@ public class Main {
             switch (choice){
                 case 1:
                     System.out.println("Please enter a license plate number.");
-//                    body(usinput.nextLine());
-                    body("131-W-12345");
+                    body(usinput.nextLine());
                     exit = true;
                     break;
 
@@ -48,6 +47,7 @@ public class Main {
         String[] subs = input.split("-");
         FileSearch cntSearch = new FileSearch();
         System.out.println(finalString(year(subs[0]),cntSearch.parseFile("./src/counties.csv", subs[1]),subs[2]));
+        // Make sure to double-check your logic. It took me far too long to notice that I wrote subs[2] and subs[3] instead of 1 and 2.
     }
 
     public static String year(String input){
@@ -89,6 +89,6 @@ public class Main {
                 lastNum = "th";
                 break;
         }
-        return year + " in county " + county + " " + serial + lastNum;
+        return year + " in county " + county + ". It was the " + serial + lastNum + " registered in the county in that year.";
     }
 }
