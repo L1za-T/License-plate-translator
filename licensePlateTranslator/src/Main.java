@@ -70,15 +70,32 @@ public class Main {
             break;
 
             case 3:
-                if(input.charAt(2) != '1' || input.charAt(2) != '2'){
-                    if (input.charAt(2) == '1') {
-                        result = result + "the first half of " + prefix + input.substring(0, 2);
-                    } else if (input.charAt(2) == '2') {
-                        result = result + "the second half of " + prefix + input.substring(0, 2);
-                    } else {
-                        result = "Error: Invalid year half code.";
+                //This checks whether the vehicle was registered after 2013, because only vehicles registered in or after that year have half year codes.
+                if(Integer.parseInt(input.substring(0, 2)) <13 ){
+                    result = result + prefix + input.substring(0,2);
+                } else{
+                    switch (input.charAt(2)){
+                        case '1':
+                            result = result + "the first half of " + prefix + input.substring(0, 2);
+                        break;
+                        case '2':
+                            result = result + "the second half of " + prefix + input.substring(0, 2);
+                        break;
+                        default:
+                            result = "Error: Invalid year half code.";
+                        break;
                     }
                 }
+//
+//                if(input.charAt(2) != '1' || input.charAt(2) != '2'){
+//                    if (input.charAt(2) == '1') {
+//                        result = result + "the first half of " + prefix + input.substring(0, 2);
+//                    } else if (input.charAt(2) == '2') {
+//                        result = result + "the second half of " + prefix + input.substring(0, 2);
+//                    } else {
+//                        result = "Error: Invalid year half code.";
+//                    }
+//                }
 
             break;
 
